@@ -1,31 +1,59 @@
 import React from "react";
 import { CssBaseline, ThemeProvider } from "@mui/material";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import Layout from "./components/Layout";
-import Home from "./components/Home";
-import Login from "./pages/Login";
-import Register from "./pages/Register";
-import Catalog from "./pages/Catalog";
-import ProductDetails from "./components/ProductDetails";
-import { CartProvider } from "./contexts/CartContext";
-import DarkModeToggle from "./components/DarkModeToggle";
-import { useEffect, useRef, useState } from "react";
-import MainLayout from "./layout/MainLayout";
-import CartDrawer from "./components/CartDrawer";
+import { useRef, useState, useEffect } from "react";
 import Header from "./components/Header";
+import ProductPage from "./components/ProductPage";
 import { createAppTheme } from "./theme";
+import CartDrawer from "./components/CartDrawer";
 
 const App = () => {
   const [openCart, setOpenCart] = useState(false);
   const cartBtnRef = useRef();
-   const [mode, setMode] = useState(() => {
+
+  const [mode, setMode] = useState(() => {
     return localStorage.getItem("theme") || "light";
   });
+
+  const [cart, setCart] = useState(() => {
+    return JSON.parse(localStorage.getItem("cart")) || [];
+  });
+
+  const [cartOpen, setCartOpen] = useState(false);
+
+  useEffect(() => {
+    localStorage.setItem("cart", JSON.stringify(cart));
+  }, [cart]);
 
   const toggleTheme = () => {
     const newMode = mode === "light" ? "dark" : "light";
     setMode(newMode);
     localStorage.setItem("theme", newMode);
+  };
+
+  const addToCart = (prod) => {
+    setCart((prev) => {
+      const existing = prev.find((p) => p.id === prod.id);
+      if (existing) {
+        return prev.map((p) =>
+          p.id === prod.id ? { ...p, qty: p.qty + 1 } : p
+        );
+      }
+      return [...prev, { ...prod, qty: 1 }];
+    });
+  };
+
+  const updateQty = (id, qty) => {
+    if (qty <= 0) {
+      removeItem(id);
+      return;
+    }
+    setCart((prev) =>
+      prev.map((p) => (p.id === id ? { ...p, qty } : p))
+    );
+  };
+
+  const removeItem = (id) => {
+    setCart((prev) => prev.filter((p) => p.id !== id));
   };
 
   const theme = createAppTheme(mode);
@@ -87,15 +115,25 @@ const App = () => {
       <CssBaseline />
 
       <Header
-        cartCount={3}
+        cartCount={cart.reduce((s, p) => s + p.qty, 0)}
         mode={mode}
         toggleTheme={toggleTheme}
+        openCart={() => setCartOpen(true)}
       />
-
-      <main style={{ padding: 24 }}>
+      {/* <main style={{ padding: 24 }}>
         <h1>Bienvenue dans le catalogue MUI</h1>
-      </main>
+      </main> */}
+      {/* <ProductList addToCart={addToCart} /> */}
+      <ProductPage productId={1} addToCart={addToCart} />
 
+      <CartDrawer
+        open={cartOpen}
+        onClose={() => setCartOpen(false)}
+        cart={cart}
+        updateQty={updateQty}
+        removeItem={removeItem}
+      />
+      
     </ThemeProvider>
   );
 };
