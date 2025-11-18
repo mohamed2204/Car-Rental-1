@@ -50,7 +50,7 @@ export default function Catalog({ onOpenCart }) {
       const fromRect = imgEl.getBoundingClientRect();
       const toRect = cartBtnRef.current.getBoundingClientRect();
       createFlyImage(imgEl.src, fromRect, toRect);
-    } catch {}
+    } catch { /* empty */ }
     addToCart(product, 1);
   };
 
