@@ -1,0 +1,28 @@
+[
+  {
+    "id": 1,
+    "name": "iPhone 15",
+    "price": 1200,
+    "category": "Smartphone",
+    "brand": "Apple",
+    "description": "iPhone 15 — superbe écran, puissance M-series.",
+    "images": [
+      "https://picsum.photos/800/600?1",
+      "https://picsum.photos/800/600?11",
+      "https://picsum.photos/800/600?12"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Samsung S24",
+    "price": 1100,
+    "category": "Smartphone",
+    "brand": "Samsung",
+    "description": "Samsung S24 — écran AMOLED, batterie solide.",
+    "images": [
+      "https://picsum.photos/800/600?2",
+      "https://picsum.photos/800/600?21",
+      "https://picsum.photos/800/600?22"
+    ]
+  }
+]
