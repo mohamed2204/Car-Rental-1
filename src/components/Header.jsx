@@ -63,6 +63,7 @@ export default function Header({ cartCount, mode, toggleTheme, openCart }) {
             {/* <Typography sx={{ cursor: "pointer" }}>Accueil</Typography> */}
             <Link to="/">Accueil</Link>
             <Link to="/catalog">Catalogue</Link>
+            <Link to="/catalog-carousel">catalog-carousel</Link>
             <Link to="/CatalogPage">Catalogue page</Link>
             <Typography sx={{ cursor: "pointer" }}>Produits</Typography>
             <Typography sx={{ cursor: "pointer" }}>Contact</Typography>
