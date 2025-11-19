@@ -13,9 +13,11 @@ import { useState } from "react";
 // import Lightbox from "react-image-lightbox";
 // import "react-image-lightbox/style.css";
 import { products } from "../data/products";
+import { useParams } from "react-router-dom";
 
-export default function ProductPage({ productId, addToCart }) {
-  const product = products.find((p) => p.id === productId) || products[0];
+export default function ProductPage({ addToCart }) {
+  const { id } = useParams();
+  const product = products.find((p) => p.id === id) || products[0];
 
   const [selectedImage, setSelectedImage] = useState(product.image);
   const [isOpen, setIsOpen] = useState(false);

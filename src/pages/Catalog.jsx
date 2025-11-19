@@ -14,7 +14,7 @@ export default function Catalog({ onOpenCart }) {
   const [sort, setSort] = useState("");
   const [page, setPage] = useState(1);
   const perPage = 8;
-  const { addToCart } = useCart();
+  const addToCart = useCart();
   const cartBtnRef = useRef();
 
   useEffect(() => {

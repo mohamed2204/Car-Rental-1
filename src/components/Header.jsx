@@ -25,6 +25,8 @@ import {
 import { useState } from "react";
 import Sidebar from "./Sidebar";
 
+import { Link } from "react-router-dom";
+
 import { DarkMode, LightMode } from "@mui/icons-material";
 
 export default function Header({ cartCount, mode, toggleTheme, openCart }) {
@@ -58,9 +60,13 @@ export default function Header({ cartCount, mode, toggleTheme, openCart }) {
           </Typography>
           {/* Desktop navigation */}
           <Box sx={{ display: { xs: "none", md: "flex" }, gap: 3, mr: 3 }}>
-            <Typography sx={{ cursor: "pointer" }}>Accueil</Typography>
+            {/* <Typography sx={{ cursor: "pointer" }}>Accueil</Typography> */}
+            <Link to="/">Accueil</Link>
+            <Link to="/catalog">Catalogue</Link>
+            <Link to="/CatalogPage">Catalogue page</Link>
             <Typography sx={{ cursor: "pointer" }}>Produits</Typography>
             <Typography sx={{ cursor: "pointer" }}>Contact</Typography>
+            
           </Box>
           <Menu
             open={openUserMenu}
